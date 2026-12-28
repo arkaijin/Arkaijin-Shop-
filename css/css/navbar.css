@@ -1,0 +1,113 @@
+/* ============ STICKY HEADER ============ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow .25s ease;
+}
+.site-header.scrolled { box-shadow: var(--shadow-md); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+}
+
+/* Logo */
+.logo { flex-shrink: 0; }
+
+/* Search */
+.header-search {
+  flex: 1;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  background: var(--light-grey);
+  border-radius: var(--radius-md);
+  padding: 0 6px 0 16px;
+  border: 1.5px solid transparent;
+  transition: border-color .2s ease, background .2s ease;
+}
+.header-search:focus-within {
+  border-color: var(--teal);
+  background: var(--white);
+}
+.header-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: .9rem;
+  color: var(--dark-text);
+  padding: 11px 0;
+  font-family: inherit;
+}
+.header-search input::placeholder { color: #8A96A3; }
+.header-search button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: color .2s, background .2s;
+}
+.header-search button:hover { color: var(--navy); background: #E9EDF2; }
+
+/* Nav links */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--dark-text);
+  transition: background .2s, color .2s;
+}
+.nav-link:hover { background: var(--light-grey); }
+.nav-link.active { color: var(--teal); font-weight: 600; }
+
+/* Icon buttons */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  border-radius: var(--radius-sm);
+  transition: background .2s;
+}
+.icon-btn:hover { background: var(--light-grey); }
+.icon-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  font-size: .68rem;
+  font-weight: 700;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 999px;
+}
+.menu-toggle { display: none; }
